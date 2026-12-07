@@ -3,14 +3,16 @@
 # Canonizr
 
 Document extraction pipeline. Converts any document into LLM-ready markdown.
-Canonizr is part of the [Health Data Avatar](healthdataavatar.com) project, and there are more details available at [Canonizr.com](Canonizr.com).
+Canonizr is part of the [Health Data Avatar](https://healthdataavatar.com) project.
+
+> **The hosted Canonizr service is paused.** The portal and API at [canonizr.com](https://canonizr.com) are not currently available. The pipeline itself is open source and runs entirely on your own machine — follow the Quick Start below.
 
 The entire pipeline can be run on-device, or you can pass certain jobs to external APIs.
 
 ## Quick Start
 
 ```bash
-git clone <repo-url> && cd canonizr-pipelines
+git clone https://github.com/HealthDataAvatar/canonizr-hda.git && cd canonizr-hda
 ./bin/setup.sh
 canonizr up
 ```
@@ -41,20 +43,6 @@ canonizr up [--fg]                # start the pipeline (--fg to keep in foregrou
 canonizr down                     # stop the pipeline
 canonizr health                   # check if the service is running
 ```
-
-## Web UI
-
-![A screenshot of the Web UI](web/public/ui-screenshot.webp)
-
-The web interface provides drag-and-drop document conversion in the browser. Requires the pipeline to be running.
-
-```bash
-cd web
-npm install
-npm run dev
-```
-
-Then open http://localhost:5173.
 
 ## Scripts
 
@@ -107,5 +95,17 @@ Only the gateway port is exposed. All services communicate internally over the D
 
 ## OpenClaw Integration
 
-Canonizr can be used as an OpenClaw skill. See `SKILL.md` for agent integration details.
+Canonizr can be used as an OpenClaw skill. See [skill/read-document/SKILL.md](skill/read-document/SKILL.md) for agent integration details.
+
+## Repository layout
+
+Running the pipeline yourself only needs `gateway`, `cli`, `bin`, `libreoffice` and `skill`. The rest of the repository is for the paused hosted service:
+
+| Folder | Purpose |
+|---|---|
+| `portal` | Customer portal for the hosted API (accounts, keys, billing) |
+| `sdks` | Python client for the hosted API |
+| `infra` | Azure infrastructure (OpenTofu) for the hosted service |
+| `web` | The canonizr.com website |
+| `docs` | Internal design notes for the hosted service |
 

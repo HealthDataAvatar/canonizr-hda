@@ -1,19 +1,15 @@
 import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { Formats } from "./components/Formats";
-import { Pricing } from "./components/Pricing";
+import { Holding } from "./components/Holding";
 import { Footer } from "./components/Footer";
 
 export default function App() {
   return (
-    <>
+    <div className="flex min-h-svh flex-col">
       <Header />
-      <main>
-        <Hero />
-        <Formats />
-        <Pricing />
+      <main className="flex flex-1 items-center">
+        <Holding />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
