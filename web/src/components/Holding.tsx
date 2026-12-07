@@ -1,12 +1,9 @@
 export function Holding() {
   return (
     <section className="mx-auto flex w-full max-w-5xl flex-col items-start gap-10 px-6 py-16 sm:flex-row sm:items-center sm:gap-14">
-      <img
-        src="/logo.webp"
-        alt="Canonizr logo"
-        width={256}
-        height={256}
-        className="size-32 shrink-0 rounded-2xl shadow-lg sm:size-44"
+      <div
+        aria-hidden="true"
+        className="size-32 shrink-0 rounded-[12.5%] bg-accent shadow-lg sm:size-44"
       />
       <div>
         <h1
